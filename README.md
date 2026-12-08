@@ -1,5 +1,13 @@
 # xutil.el - A personal suite of useful Emacs functions
 
+## Installation
+
+```elisp
+(use-package xutil
+  :vc (:url "https://github.com/xplutoy/xutil.el"
+       :rev :newest))
+```
+
 ## Main functions
 
 ### Highlighting
@@ -20,7 +28,7 @@ Highlight codetags are configured through `xutil-hl-todo-keywords`, an alist of
 
 | Command | Description |
 |---------|-------------|
-| `M-x xutil-move-region-up` | Move the active region up by N lines (prefix arg sets N). Keeps the region selected; supports Evil visual state. |
+| `M-x xutil-move-region-up` | Move the active region up by N lines (prefix arg sets N). Keeps the region selected. |
 | `M-x xutil-move-region-down` | Move the active region down by N lines. |
 | `M-x xutil-top-join-line` | Join the current line with the line beneath it. |
 | `M-x xutil-comment-dwim` | Comment N lines (default current); comments the active region when present. |
@@ -33,25 +41,11 @@ invisible lines when moving a region.
 
 | Command | Description |
 |---------|-------------|
-| `M-x xutil-grep` | Run Grep from a clean, empty prompt — you type only the search args; the base command is prepended automatically. |
 | `M-x xutil-replace-symbol-at-point` | Replace all occurrences of the symbol at point (or the active region) with a prompted string. A prefix arg inserts the replacement verbatim (disables case preservation). |
 | `M-x xutil-github-search` | Search GitHub for the symbol at point, the region, or a prompted query, via your default browser. |
 
 `xutil-replace-ignore-narrowing` (non-nil) makes replacement run across the
 entire file, ignoring any narrowing.
-
-To make `xutil-grep` use ripgrep:
-
-```elisp
-(setq grep-use-null-device nil)
-(setq grep-command-position nil)
-(setq grep-command
-      (concat "rg --hidden -g !.git -g !.svn -g !.hg"
-              " --null --line-buffered --color=never --max-columns=1000"
-              " --path-separator / --smart-case --no-heading"
-              " --with-filename --line-number --search-zip"))
-(setq grep-template (concat grep-command " <R> <F>"))
-```
 
 ### Window & narrowing
 
