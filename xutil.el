@@ -481,6 +481,22 @@ Otherwise jump to a window by typing its assigned character label."
     (delete-file (buffer-file-name))
     (kill-current-buffer)))
 
+(defun xutil-kill-current-buffer (&optional arg)
+    "Kill current buffer, DWIM.
+
+- If prefix argument ARG is set, call `kill-buffer' instead.
+- If in a server buffer with active clients, call `server-edit'.
+- Otherwise, call `kill-current-buffer'."
+    (interactive "P")
+    (cond (arg
+           (call-interactively #'kill-buffer))
+          ((and (bound-and-true-p server-process)
+                server-buffer-clients)
+           (cl-letf ((inhibit-message t)
+                     ((symbol-function 'y-or-n-p) #'always))
+             (server-edit)))
+          ((kill-current-buffer))))
+
 
 (provide 'xutil)
 ;;; xutil.el ends here

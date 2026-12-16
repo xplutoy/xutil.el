@@ -54,3 +54,9 @@ entire file, ignoring any narrowing.
 | `M-x xutil-quick-window-jump` | One window → split it; two windows → jump to the other; more → label each window with a character (`j k l ; a s d f`) and jump to the one you type. |
 | `M-x xutil-narrow-or-widen-dwim` | Widen if narrowed; otherwise narrow to the region, an Org block/subtree, or the current defun. |
 | `M-x xutil-keyboard-quit` | DWIM quit: clears the region, the completion window, or the minibuffer, falling back to `keyboard-quit`. |
+
+## References
+
+- [`wizard.el`](https://github.com/jamescherti/wizard.el) — James Cherti's original project, of which `xutil.el` is a trimmed derivative.
+- [`crux.el`](https://github.com/bbatsov/crux)
+- [`karthink/.emacs.d](https://github.com/karthink/.emacs.d/)
