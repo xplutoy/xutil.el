@@ -501,12 +501,12 @@ Otherwise jump to a window by typing its assigned character label."
 (defvar url-proxy-services nil)
 
 (defcustom xutil-http-proxy-host "127.0.0.1"
-  "Local proxy host used by `xutil-toggle-http-proxy'."
+  "Local proxy host used by `xutil-http-proxy-mode'."
   :type 'string
   :group 'xutil)
 
 (defcustom xutil-http-proxy-port 7890
-  "Local proxy port used by `xutil-toggle-http-proxy'."
+  "Local proxy port used by `xutil-http-proxy-mode'."
   :type 'integer
   :group 'xutil)
 
@@ -527,18 +527,17 @@ Otherwise jump to a window by typing its assigned character label."
     (setenv var nil)))
 
 ;;;###autoload
-(defun xutil-toggle-http-proxy ()
+(define-minor-mode xutil-http-proxy-mode
   "Toggle the local HTTP proxy at `xutil-http-proxy-host':`xutil-http-proxy-port'.
 When enabled, set `url-proxy-services' for Emacs and the
 http_proxy/https_proxy environment variables for subprocesses such
 as git and curl."
-  (interactive)
-  (if (assoc "http" url-proxy-services)
-      (progn
-        (xutil--disable-http-proxy)
-        (message "Proxy disabled"))
-    (xutil--enable-http-proxy)
-    (message "Proxy enabled: %s:%s" xutil-http-proxy-host xutil-http-proxy-port)))
+  :global t
+  :lighter " Proxy"
+  :group 'xutil
+  (if xutil-http-proxy-mode
+      (xutil--enable-http-proxy)
+    (xutil--disable-http-proxy)))
 
 (provide 'xutil)
 ;;; xutil.el ends here

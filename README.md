@@ -59,7 +59,7 @@ entire file, ignoring any narrowing.
 
 | Command | Description |
 |---------|-------------|
-| `M-x xutil-toggle-http-proxy` | Toggle the local HTTP proxy for Emacs and subprocesses (git, curl, …). Default `127.0.0.1:7890`, set via `xutil-http-proxy-host` / `xutil-http-proxy-port`. |
+| `M-x xutil-http-proxy-mode` | Global minor mode toggling the local HTTP proxy for Emacs and subprocesses (git, curl, …). Default `127.0.0.1:7890`, set via `xutil-http-proxy-host` / `xutil-http-proxy-port`. |
 
 ## References
 
