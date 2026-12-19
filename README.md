@@ -55,6 +55,12 @@ entire file, ignoring any narrowing.
 | `M-x xutil-narrow-or-widen-dwim` | Widen if narrowed; otherwise narrow to the region, an Org block/subtree, or the current defun. |
 | `M-x xutil-keyboard-quit` | DWIM quit: clears the region, the completion window, or the minibuffer, falling back to `keyboard-quit`. |
 
+### Network proxy
+
+| Command | Description |
+|---------|-------------|
+| `M-x xutil-toggle-http-proxy` | Toggle the local HTTP proxy for Emacs and subprocesses (git, curl, …). Default `127.0.0.1:7890`, set via `xutil-http-proxy-host` / `xutil-http-proxy-port`. |
+
 ## References
 
 - [`wizard.el`](https://github.com/jamescherti/wizard.el) — James Cherti's original project, of which `xutil.el` is a trimmed derivative.

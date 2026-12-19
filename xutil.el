@@ -498,5 +498,47 @@ Otherwise jump to a window by typing its assigned character label."
           ((kill-current-buffer))))
 
 
+(defvar url-proxy-services nil)
+
+(defcustom xutil-http-proxy-host "127.0.0.1"
+  "Local proxy host used by `xutil-toggle-http-proxy'."
+  :type 'string
+  :group 'xutil)
+
+(defcustom xutil-http-proxy-port 7890
+  "Local proxy port used by `xutil-toggle-http-proxy'."
+  :type 'integer
+  :group 'xutil)
+
+(defun xutil--enable-http-proxy ()
+  "Enable the local proxy."
+  (let ((host-port (format "%s:%s" xutil-http-proxy-host xutil-http-proxy-port)))
+    (setq url-proxy-services
+          (list (cons "http" host-port)
+                (cons "https" host-port)))
+    ;; Subprocesses such as git and curl.
+    (dolist (var '("http_proxy" "https_proxy" "HTTP_PROXY" "HTTPS_PROXY"))
+      (setenv var (concat "http://" host-port)))))
+
+(defun xutil--disable-http-proxy ()
+  "Disable the local proxy."
+  (setq url-proxy-services nil)
+  (dolist (var '("http_proxy" "https_proxy" "HTTP_PROXY" "HTTPS_PROXY"))
+    (setenv var nil)))
+
+;;;###autoload
+(defun xutil-toggle-http-proxy ()
+  "Toggle the local HTTP proxy at `xutil-http-proxy-host':`xutil-http-proxy-port'.
+When enabled, set `url-proxy-services' for Emacs and the
+http_proxy/https_proxy environment variables for subprocesses such
+as git and curl."
+  (interactive)
+  (if (assoc "http" url-proxy-services)
+      (progn
+        (xutil--disable-http-proxy)
+        (message "Proxy disabled"))
+    (xutil--enable-http-proxy)
+    (message "Proxy enabled: %s:%s" xutil-http-proxy-host xutil-http-proxy-port)))
+
 (provide 'xutil)
 ;;; xutil.el ends here
